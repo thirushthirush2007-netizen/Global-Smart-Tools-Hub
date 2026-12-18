@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Global Smart Tools Hub - Free online tools for everyone.">
+<title>Global Smart Tools Hub</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#080b12;color:#fff;
+}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:22px 7%;
+  background:#111621;border-bottom:1px solid #343440;
+}
+.logo{font-size:22px;font-weight:bold;color:#e8bd68}
+.logo span{color:white}
+nav a{color:#ddd;text-decoration:none;margin-left:20px}
+.hero{
+  text-align:center;padding:85px 20px 65px;
+  background:radial-gradient(ellipse at top,#44351e,#080b12 70%);
+}
+.hero h1{font-size:clamp(35px,6vw,65px);margin-bottom:18px}
+.hero h1 span{color:#e8bd68}
+.hero p{color:#bbb;line-height:1.8}
+.search{
+  max-width:500px;margin:28px auto 0;
+  display:flex;background:#171d29;
+  border:1px solid #555;border-radius:30px;overflow:hidden;
+}
+.search input{
+  flex:1;min-width:0;padding:16px;
+  background:transparent;border:0;outline:0;color:white;
+}
+.search button{
+  padding:0 23px;background:#e8bd68;
+  border:0;font-weight:bold;cursor:pointer;
+}
+.container{padding:40px 7% 70px}
+.heading{font-size:28px;margin-bottom:25px}
+.heading span{color:#e8bd68}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  padding:28px;background:linear-gradient(145deg,#202838,#111621);
+  border:1px solid #343d4c;border-radius:17px;
+  cursor:pointer;transition:.25s;
+}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:#e8bd68;
+}
+.emoji{font-size:38px;margin-bottom:17px}
+.card h3{color:#e8bd68;margin-bottom:12px}
+.card p{font-size:14px;color:#aaa;line-height:1.6}
+.tool{
+  display:none;max-width:650px;margin:auto;
+  padding:28px;background:#151c29;
+  border:1px solid #414451;border-radius:16px;
+}
+.tool h2{color:#e8bd68;margin-bottom:20px}
+.tool input{
+  display:block;width:100%;padding:14px;
+  margin:12px 0;background:#080b12;
+  color:white;border:1px solid #555;border-radius:8px;
+}
+.btn{
+  display:inline-block;padding:13px 20px;
+  margin-top:12px;background:#e8bd68;
+  color:#111;border:0;border-radius:8px;
+  font-weight:bold;cursor:pointer;
+}
+.back{margin-bottom:22px}
+.result{
+  margin-top:20px;padding:17px;
+  background:#252e40;border-radius:9px;
+  color:#f1ca78;overflow-wrap:anywhere;
+}
+#display{
+  font-size:25px;text-align:right;
+}
+.keys{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:9px;margin-top:15px;
+}
+.keys button{
+  padding:17px 5px;background:#303a4c;
+  border:0;border-radius:8px;color:white;
+  font-size:18px;cursor:pointer;
+}
+.keys button:hover{background:#b88c42}
+#qrcode{
+  width:max-content;max-width:100%;
+  margin:20px auto;background:white;padding:12px;
+}
+footer{
+  text-align:center;padding:30px;
+  color:#999;border-top:1px solid #343440;
+  line-height:2;
+}
+@media(max-width:600px){
+  header{padding:18px 5%}
+  .container{padding:30px 5%}
+  nav a{margin-left:10px;font-size:13px}
+  .tool{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GLOBAL <span>TOOLS</span></div>
+  <nav>
+    <a href="#" onclick="home();return false">Home</a>
+    <a href="#tools" onclick="home()">Tools</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <h1>SMART <span>TOOLS HUB</span></h1>
+  <p>Powerful Online Tools For Everyone.<br>
+  Simple. Smart. Fast.</p>
+  <div class="search">
+    <input id="search" placeholder="Search your tools..." oninput="searchTools()">
+    <button onclick="searchTools()">Search</button>
+  </div>
+</section>
+
+<main class="container" id="tools">
+  <h2 class="heading">Explore <span>Our Tools</span></h2>
+
+  <div class="grid" id="grid">
+
+    <div class="card" data-name="scientific calculator" onclick="openTool('calculator')">
+      <div class="emoji">🧮</div>
+      <h3>Scientific Calculator</h3>
+      <p>Perform mathematical calculations easily.</p>
+    </div>
+
+    <div class="card" data-name="percentage calculator" onclick="openTool('percentage')">
+      <div class="emoji">📊</div>
+      <h3>Percentage Calculator</h3>
+      <p>Calculate percentages instantly.</p>
+    </div>
+
+    <div class="card" data-name="age calculator" onclick="openTool('age')">
+      <div class="emoji">🎂</div>
+      <h3>Age Calculator</h3>
+      <p>Calculate your age in years and months.</p>
+    </div>
+
+    <div class="card" data-name="qr code generator" onclick="openTool('qr')">
+      <div class="emoji">📱</div>
+      <h3>QR Code Generator</h3>
+      <p>Create and download QR codes.</p>
+    </div>
+
+    <div class="card" data-name="image compressor" onclick="openTool('image')">
+      <div class="emoji">🖼️</div>
+      <h3>Image Compressor</h3>
+      <p>Reduce image file sizes easily.</p>
+    </div>
+
+  </div>
+
+  <section class="tool" id="calculator">
+    <button class="btn back" onclick="home()">← Back</button>
+    <h2>Scientific Calculator</h2>
+    <input id="display" readonly placeholder="0">
+    <div class="keys">
+      <button onclick="clearCalc()">AC</button>
+      <button onclick="delCalc()">DEL</button>
+      <button onclick="add('(')">(</button>
+      <button onclick="add(')')">)</button>
+      <button onclick="add('sin(')">sin</button>
+      <button onclick="add('cos(')">cos</button>
+      <button onclick="add('tan(')">tan</button>
+      <button onclick="add('sqrt(')">√</button>
+      <button onclick="add('7')">7</button>
+      <button onclick="add('8')">8</button>
+      <button onclick="add('9')">9</button>
+      <button onclick="add('/')">÷</button>
+      <button onclick="add('4')">4</button>
+      <button onclick="add('5')">5</button>
+      <button onclick="add('6')">6</button>
+      <button onclick="add('*')">×</button>
+      <button onclick="add('1')">1</button>
+      <button onclick="add('2')">2</button>
+      <button onclick="add('3')">3</button>
+      <button onclick="add('-')">−</button>
+      <button onclick="add('0')">0</button>
+      <button onclick="add('.')">.</button>
+      <button onclick="add('Math.PI')">π</button>
+      <button onclick="add('+')">+</button>
+      <button onclick="add('Math.E')">e</button>
+      <button onclick="add('^')">xʸ</button>
+      <button onclick="add('log(')">log</button>
+      <button onclick="calculate()">=</button>
+    </div>
+  </section>
+
+  <section class="tool" id="percentage">
+    <button class="btn back" onclick="home()">← Back</button>
+    <h2>Percentage Calculator</h2>
+    <input type="number" id="p1" placeholder="Enter number">
+    <input type="number" id="p2" placeholder="Enter percentage">
+    <button class="btn" onclick="percentageCalc()">Calculate</button>
+    <div class="result" id="pResult">Your result appears here.</div>
+  </section>
+
+  <section class="tool" id="age">
+    <button class="btn back" onclick="home()">← Back</button>
+    <h2>Age Calculator</h2>
+    <input type="date" id="birth">
+    <button class="btn" onclick="ageCalc()">Calculate Age</button>
+    <div class="result" id="ageResult">Your age appears here.</div>
+  </section>
+
+  <section class="tool" id="qr">
+    <button class="btn back" onclick="home()">← Back</button>
+    <h2>QR Code Generator</h2>
+    <input id="qrText" placeholder="Enter text or URL">
+    <button class="btn" onclick="makeQR()">Generate QR</button>
+    <div id="qrcode"></div>
+    <button class="btn" onclick="downloadQR()">Download QR</button>
+  </section>
+
+  <section class="tool" id="image">
+    <button class="btn back" onclick="home()">← Back</button>
+    <h2>Image Compressor</h2>
+    <input type="file" id="imageFile" accept="image/*">
+    <label>Compression Quality</label>
+    <input type="range" id="quality" min="20" max="100" value="75">
+    <button class="btn" onclick="compressImage()">Compress Image</button>
+    <div class="result" id="imageResult">Select an image.</div>
+    <a id="imageDownload" class="btn" style="display:none" download="compressed.jpg">Download Image</a>
+  </section>
+
+</main>
+
+<footer>
+  <h3>GLOBAL SMART TOOLS HUB</h3>
+  <p>Free Online Tools For Everyone.</p>
+  <p>© 2026 Global Smart Tools Hub</p>
+</footer>
+
+<script>
+function home(){
+  document.querySelectorAll('.tool').forEach(t=>t.style.display='none');
+  document.getElementById('grid').style.display='grid';
+  document.getElementById('hero').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function openTool(id){
+  document.querySelectorAll('.tool').forEach(t=>t.style.display='none');
+  document.getElementById('grid').style.display='none';
+  document.getElementById('hero').style.display='none';
+  document.getElementById(id).style.display='block';
+  window.scrollTo(0,0);
+}
+
+function searchTools(){
+  let q=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card=>{
+    card.style.display=card.dataset.name.includes(q)?'block':'none';
+  });
+}
+
+function add(v){
+  let d=document.getElementById('display');
+  if(d.value==='Error')d.value='';
+  d.value+=v;
+}
+function clearCalc(){
+  document.getElementById('display').value='';
+}
+function delCalc(){
+  let d=document.getElementById('display');
+  d.value=d.value.slice(0,-1);
+}
+
+/* Safe mathematical expression parser */
+function evaluate(input){
+  let tokens=input.match(/(?:\d+(?:\.\d*)?|\.\d+)|Math\.PI|Math\.E|[a-z]+|[()+*/^,-]/g);
+  if(!tokens || tokens.join('')!==input.replace(/\s/g,''))throw Error();
+
+  let i=0;
+  function expression(){
+    let x=term();
+    while(tokens[i]==='+'||tokens[i]==='-'){
+      let op=tokens[i++];
+      let y=term();
+      x=op==='+'?x+y:x-y;
+    }
+    return x;
+  }
+  function term(){
+    let x=power();
+    while(tokens[i]==='*'||tokens[i]==='/'){
+      let op=tokens[i++];
+      let y=power();
+      if(op==='/'&&y===0)throw Error();
+      x=op==='*'?x*y:x/y;
+    }
+    return x;
+  }
+  function power(){
+    let x=unary();
+    if(tokens[i]==='^'){
+      i++;
+      x=Math.pow(x,power());
+    }
+    return x;
+  }
+  function unary(){
+    if(tokens[i]==='-'){i++;return -unary()}
+    if(tokens[i]==='+'){i++;return unary()}
+    return primary();
+  }
+  function primary(){
+    let t=tokens[i++];
+    if(t==='('){
+      let x=expression();
+      if(tokens[i++]!==')')throw Error();
+      return x;
+    }
+    if(t==='Math.PI')return Math.PI;
+    if(t==='Math.E')return Math.E;
+
+    if(['sin','cos','tan','sqrt','log'].includes(t)){
+      if(tokens[i++]!=='(')throw Error();
+      let x=expression();
+      if(tokens[i++]!==')')throw Error();
+      if(t==='sin')return Math.sin(x*Math.PI/180);
+      if(t==='cos')return Math.cos(x*Math.PI/180);
+      if(t==='tan')return Math.tan(x*Math.PI/180);
+      if(t==='sqrt')return Math.sqrt(x);
+      return Math.log10(x);
+    }
+    if(!t || !/^(\d+\.?\d*|\.\d+)$/.test(t))throw Error();
+    return Number(t);
+  }
+  let result=expression();
+  if(i!==tokens.length||!Number.isFinite(result))throw Error();
+  return result;
+}
+
+function calculate(){
+  let d=document.getElementById('display');
+  try{
+    d.value=Number(evaluate(d.value).toPrecision(12)).toString();
+  }catch(e){
+    d.value='Error';
+  }
+}
+
+function percentageCalc(){
+  let a=document.getElementById('p1').value;
+  let b=document.getElementById('p2').value;
+  if(a===''||b===''){
+    document.getElementById('pResult').textContent='Enter both values.';
+    return;
+  }
+  document.getElementById('pResult').textContent=
+    b+'% of '+a+' = '+(Number(a)*Number(b)/100);
+}
+
+function ageCalc(){
+  let value=document.getElementById('birth').value;
+  if(!value){alert('Select your birth date');return}
+  let birth=new Date(value+'T00:00:00');
+  let today=new Date();
+  if(birth>today){alert('Invalid birth date');return}
+  let y=today.getFullYear()-birth.getFullYear();
+  let m=today.getMonth()-birth.getMonth();
+  let d=today.getDate()-birth.getDate();
+  if(d<0){
+    m--;
+    d+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
+  }
+  if(m<0){y--;m+=12}
+  document.getElementById('ageResult').textContent=
+    y+' Years, '+m+' Months, '+d+' Days';
+}
+
+function makeQR(){
+  let value=document.getElementById('qrText').value.trim();
+  if(!value){alert('Enter text or URL');return}
+  if(typeof QRCode==='undefined'){
+    alert('QR service unavailable. Check internet.');
+    return;
+  }
+  let box=document.getElementById('qrcode');
+  box.innerHTML='';
+  new QRCode(box,{text:value,width:200,height:200});
+}
+
+function downloadQR(){
+  let canvas=document.querySelector('#qrcode canvas');
+  if(!canvas){alert('Generate QR first');return}
+  let a=document.createElement('a');
+  a.href=canvas.toDataURL('image/png');
+  a.download='smart-tools-qr.png';
+  a.click();
+}
+
+function compressImage(){
+  let file=document.getElementById('imageFile').files[0];
+  if(!file){alert('Choose an image first');return}
+  if(!file.type.startsWith('image/')){alert('Invalid image');return}
+  let reader=new FileReader();
+  reader.onload=e=>{
+    let img=new Image();
+    img.onload=()=>{
+      let canvas=document.createElement('canvas');
+      let scale=Math.min(1,2000/Math.max(img.width,img.height));
+      canvas.width=Math.round(img.width*scale);
+      canvas.height=Math.round(img.height*scale);
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      canvas.toBlob(blob=>{
+        if(!blob){alert('Compression failed');return}
+        let url=URL.createObjectURL(blob);
+        let link=document.getElementById('imageDownload');
+        link.href=url;
+        link.style.display='inline-block';
+        document.getElementById('imageResult').textContent=
+          'Original: '+(file.size/1024).toFixed(1)+
+          ' KB | New: '+(blob.size/1024).toFixed(1)+' KB';
+      },'image/jpeg',Number(document.getElementById('quality').value)/100);
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+
+</body>
+</html>
